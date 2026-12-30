@@ -1,0 +1,47 @@
+[
+  {
+    "artist": "The Weeknd",
+    "slug": "the-weeknd",
+    "description": "The Weeknd is the recording name of Canadian singer-songwriter Abel Tesfaye. This prototype profile is a starting point for exploring his recorded work and musical context.",
+    "title": "The Weeknd — artist overview",
+    "source_name": "MusicBrainz artist search",
+    "source_url": "https://musicbrainz.org/search?query=The%20Weeknd&type=artist&method=indexed",
+    "content": "The Weeknd is the stage name of Canadian singer-songwriter Abel Tesfaye. His early releases include the mixtapes House of Balloons, Thursday, and Echoes of Silence, later collected as Trilogy. This is a curated starter note; verify individual release metadata against the linked music database before treating it as definitive."
+  },
+  {
+    "artist": "The Weeknd",
+    "slug": "the-weeknd",
+    "description": "The Weeknd is the recording name of Canadian singer-songwriter Abel Tesfaye. This prototype profile is a starting point for exploring his recorded work and musical context.",
+    "title": "After Hours — album context",
+    "source_name": "MusicBrainz release-group search",
+    "source_url": "https://musicbrainz.org/search?query=After%20Hours%20The%20Weeknd&type=release_group&method=indexed",
+    "content": "After Hours is a 2020 studio album by The Weeknd. The album's sound draws on synth-pop, new wave, pop, and contemporary R&B textures. For a deeper production analysis, add source-specific notes about individual tracks, credited musicians, recording personnel, and interviews rather than assuming every sonic resemblance is a confirmed influence."
+  },
+  {
+    "artist": "The Weeknd",
+    "slug": "the-weeknd",
+    "description": "The Weeknd is the recording name of Canadian singer-songwriter Abel Tesfaye. This prototype profile is a starting point for exploring his recorded work and musical context.",
+    "title": "Trilogy — early mixtape era",
+    "source_name": "MusicBrainz release-group search",
+    "source_url": "https://musicbrainz.org/search?query=Trilogy%20The%20Weeknd&type=release_group&method=indexed",
+    "content": "Trilogy collects remastered versions of The Weeknd's three 2011 mixtapes: House of Balloons, Thursday, and Echoes of Silence. The early recordings are often discussed in relation to atmospheric production, sparse arrangements, nocturnal mood, and alternative R&B. Those descriptive terms are critical characterizations, not proof of a direct influence from any one artist."
+  },
+  {
+    "artist": "Prince",
+    "slug": "prince",
+    "description": "Prince was an American singer, songwriter, multi-instrumentalist, and producer known for a wide-ranging body of work.",
+    "title": "Prince — artist overview",
+    "source_name": "MusicBrainz artist search",
+    "source_url": "https://musicbrainz.org/search?query=Prince&type=artist&method=indexed",
+    "content": "Prince was an American singer-songwriter, multi-instrumentalist, and record producer. His work spans funk, rock, pop, R&B, and soul. He was notable for writing, performing, and producing much of his own music, and for combining styles within individual recordings. When comparing his production approach with later artists, distinguish documented influence from broad stylistic similarity."
+  },
+  {
+    "artist": "Lana Del Rey",
+    "slug": "lana-del-rey",
+    "description": "Lana Del Rey is an American singer-songwriter whose work is often associated with cinematic pop and alternative pop.",
+    "title": "Lana Del Rey — artist overview",
+    "source_name": "MusicBrainz artist search",
+    "source_url": "https://musicbrainz.org/search?query=Lana%20Del%20Rey&type=artist&method=indexed",
+    "content": "Lana Del Rey is an American singer-songwriter. Her recordings are frequently characterized by cinematic arrangements, nostalgic imagery, and a mix of baroque pop, dream pop, and alternative pop elements. These are broad critical descriptors; a specific claim about a sample, influence, or collaborator should be supported by a track credit, interview, or other primary source."
+  }
+]
