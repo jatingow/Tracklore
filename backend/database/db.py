@@ -17,36 +17,53 @@ def get_connection():
     return connection
 
 
+
+def _add_column_if_missing(connection, table, column, definition):
+    columns = {
+        row["name"]
+        for row in connection.execute(f"PRAGMA table_info({table})")
+    }
+
+    if column not in columns:
+        connection.execute(
+            f"ALTER TABLE {table} ADD COLUMN {column} {definition}"
+        )
+
+
 def init_db():
-    schema = (BASE_DIR / "database" / "schema.sql").read_text(encoding="utf-8")
+    schema = (
+        BASE_DIR / "database" / "schema.sql"
+    ).read_text(encoding="utf-8")
+
     with get_connection() as connection:
         connection.executescript(schema)
 
+        # Document metadata
+        _add_column_if_missing(
+            connection, "documents",
+            "source_type",
+            "TEXT NOT NULL DEFAULT 'web'"
+        )
+
+        _add_column_if_missing(
+            connection, "documents",
+            "published_at",
+            "TEXT"
+        )
+
+        _add_column_if_missing(
+            connection, "documents",
+            "accessed_at",
+            "TEXT"
+        )
+
+        # Chunk metadata
+        _add_column_if_missing(
+            connection, "chunks",
+            "chunk_index",
+            "INTEGER NOT NULL DEFAULT 0"
+        )
 
 def seed_db():
-    seed_path = BASE_DIR / "data" / "seed_documents.json"
-    records = json.loads(seed_path.read_text(encoding="utf-8"))
-    with get_connection() as connection:
-        for record in records:
-            connection.execute(
-                "INSERT OR IGNORE INTO artists(name, slug, description) VALUES (?, ?, ?)",
-                (record["artist"], record["slug"], record["description"]),
-            )
-            artist = connection.execute(
-                "SELECT id FROM artists WHERE slug = ?", (record["slug"],)
-            ).fetchone()
-            existing = connection.execute(
-                "SELECT id FROM documents WHERE title = ? AND source_url = ?",
-                (record["title"], record["source_url"]),
-            ).fetchone()
-            if not existing:
-                cursor = connection.execute(
-                    """INSERT INTO documents(title, artist_id, source_name, source_url, content)
-                       VALUES (?, ?, ?, ?, ?)""",
-                    (record["title"], artist["id"], record["source_name"],
-                     record["source_url"], record["content"]),
-                )
-                connection.execute(
-                    "INSERT INTO chunks(document_id, chunk_text) VALUES (?, ?)",
-                    (cursor.lastrowid, record["content"]),
-                )
+    from ingestion.seed import seed_db as run_seed
+    run_seed()
