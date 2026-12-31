@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS artists (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
     slug TEXT NOT NULL UNIQUE,
-    description TEXT NOT NULL DEFAULT ''
+    description TEXT NOT NULL DEFAULT '',
+    musicbrainz_id TEXT UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS documents (
@@ -23,6 +24,33 @@ CREATE TABLE IF NOT EXISTS chunks (
     chunk_text TEXT NOT NULL,
     embedding_json TEXT
 );
+
+CREATE TABLE IF NOT EXISTS release_groups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    artist_id INTEGER NOT NULL
+        REFERENCES artists(id)
+        ON DELETE CASCADE,
+
+    musicbrainz_id TEXT NOT NULL UNIQUE,
+
+    title TEXT NOT NULL,
+
+    first_release_date TEXT,
+
+    primary_type TEXT,
+
+    secondary_types_json TEXT NOT NULL DEFAULT '[]',
+
+    source TEXT NOT NULL DEFAULT 'MusicBrainz',
+
+    source_url TEXT,
+
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_release_groups_artist_id
+ON release_groups(artist_id);
 
 
 -- Individual research claims

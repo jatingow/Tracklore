@@ -15,6 +15,11 @@ def get_connection():
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
+    connection.execute("""
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_artists_musicbrainz_id
+    ON artists(musicbrainz_id)
+    WHERE musicbrainz_id IS NOT NULL
+    """)
 
 
 
@@ -62,6 +67,12 @@ def init_db():
             connection, "chunks",
             "chunk_index",
             "INTEGER NOT NULL DEFAULT 0"
+        )
+        _add_column_if_missing(
+            connection,
+            "artists",
+            "musicbrainz_id",
+            "TEXT"
         )
 
 def seed_db():
