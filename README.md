@@ -1,4 +1,4 @@
-# Sonora — Music Intelligence prototype
+# Tracklore — Music Intelligence prototype
 
 A small full-stack starter: React/Vite frontend, Flask API, SQLite knowledge store, Gemini embeddings and Gemini answer generation.
 
